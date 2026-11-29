@@ -31,6 +31,12 @@ fun MainScreen() {
     var filtroRating by remember {
         mutableStateOf("Todos")
     }
+    var filtroGenero by remember {
+        mutableStateOf("Todos")
+    }
+    var desplegadoGenero by remember {
+        mutableStateOf(false)
+    }
     var juegoSeleccionado by remember {
         mutableStateOf<Juego?>(null)
     }
@@ -66,6 +72,17 @@ fun MainScreen() {
         }
         cargando = false
     }
+    val generosDisponibles =
+        listOf("Todos") + juegos
+                    .flatMap {
+                        it.genres
+                    }
+                    .map {
+                        it.name
+                    }
+                    .distinct()
+                    .sorted()
+
     val juegosFiltrados =
         juegos.filter {
             val coincideBusqueda =
@@ -80,7 +97,14 @@ fun MainScreen() {
                     "4.7+" -> it.rating >= 4.7
                     else -> true
                 }
-            coincideBusqueda && coincideRating
+            val coincideGenero =
+                filtroGenero == "Todos" ||
+                        it.genres.any { genero ->
+                            genero.name == filtroGenero
+                        }
+            coincideBusqueda &&
+                    coincideRating &&
+                    coincideGenero
         }
     when {
         cargando -> {
@@ -168,6 +192,37 @@ fun MainScreen() {
                                 desplegado = false
                             }
                         )
+                    }
+                }
+                Box(
+                    modifier = Modifier.padding(8.dp)
+                ) {
+                    Button(
+                        onClick = {
+                            desplegadoGenero = true
+                        }
+                    ) {
+                        Text(
+                            text = "Género: $filtroGenero"
+                        )
+                    }
+                    DropdownMenu(
+                        expanded = desplegadoGenero,
+                        onDismissRequest = {
+                            desplegadoGenero = false
+                        }
+                    ) {
+                        generosDisponibles.forEach { genero ->
+                            DropdownMenuItem(
+                                text = {
+                                    Text(genero)
+                                },
+                                onClick = {
+                                    filtroGenero = genero
+                                    desplegadoGenero = false
+                                }
+                            )
+                        }
                     }
                 }
                 Text(
