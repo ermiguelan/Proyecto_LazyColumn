@@ -5,5 +5,6 @@ data class Juego(
     val name: String,
     val rating: Double,
     val background_image: String,
-    val released: String
+    val released: String,
+    val genres: List<Genero>
 )

@@ -213,6 +213,17 @@ fun MainScreen() {
                                 Text(
                                     text = "ID RAWG: ${juego.id}"
                                 )
+                                Spacer(
+                                    modifier = Modifier.height(8.dp)
+                                )
+                                Text(
+                                    text = "Géneros:"
+                                )
+                                Text(
+                                    text = juego.genres.joinToString {
+                                        it.name
+                                    }
+                                )
                             }
                         },
                         confirmButton = {
